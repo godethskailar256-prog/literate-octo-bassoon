@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>نظام المكتبة</title>
+  <style>
+    body {
+      font-family: Tahoma, sans-serif;
+      text-align: center;
+      background: #f4f4f4;
+      direction: rtl;
+    }
+    .status {
+      font-size: 22px;
+      margin: 10px;
+      font-weight: bold;
+    }
+    input, button {
+      padding: 8px;
+      margin: 5px;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      background: #ddd;
+      margin: 5px;
+      padding: 5px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>📚 نظام المكتبة</h1>
+  <p>عدد الزوار: <span id="visitorCount">0</span></p>
+  <p class="status">الحالة: <span id="libraryStatus">فاضية</span></p>
+
+  <h3>تسجيل الزوار</h3>
+  <input type="text" id="visitorName" placeholder="اكتب اسمك">
+  <button onclick="addVisitor()">تسجيل</button>
+
+  <h3>قائمة الزوار</h3>
+  <ul id="visitorList"></ul>
+
+  <script>
+    let visitors = [];
+
+    function addVisitor() {
+      const nameInput = document.getElementById("visitorName");
+      const name = nameInput.value.trim();
+      if (name !== "") {
+        visitors.push(name);
+        nameInput.value = "";
+        updateLibrary();
+      }
+    }
+
+    function updateLibrary() {
+      // تحديث العدد
+      document.getElementById("visitorCount").textContent = visitors.length;
+
+      // تحديث الحالة
+      let status = "فاضية";
+      if (visitors.length >= 1 && visitors.length <= 5) {
+        status = "هادئة";
+      } else if (visitors.length > 5 && visitors.length <= 10) {
+        status = "مزدحمة";
+      } else if (visitors.length > 10) {
+        status = "مليانة";
+      }
+      document.getElementById("libraryStatus").textContent = status;
+
+      // تحديث القائمة
+      const list = document.getElementById("visitorList");
+      list.innerHTML = "";
+      visitors.forEach(v => {
+        const li = document.createElement("li");
+        li.textContent = v;
+        list.appendChild(li);
+      });
+    }
+  </script>
+</body>
+</html>
